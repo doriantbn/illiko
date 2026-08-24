@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>illiko — Services à la personne à Bordeaux, deux fois moins chers</title>
+<meta name="description" content="La plateforme qui vous met en relation en un instant avec un intervenant de confiance pour le ménage, la garde d'enfants, le jardinage… avec le crédit d'impôt de 50% déduit immédiatement.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='14' fill='%230e9e8a'/%3E%3Cpath d='M25.6 22.2l-6 8.4h4.2l-1.2 5.2 6.2-8.6h-4.2z' fill='%23ff6b5e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/styles.css">
+<style>
+/* ---------- Landing-only ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+.nav .container{display:flex;align-items:center;justify-content:space-between;height:var(--header-h);gap:16px}
+.nav-links{display:none;align-items:center;gap:4px}
+.nav-links a{padding:9px 14px;border-radius:var(--r-pill);font-weight:600;color:var(--ink-2);font-size:.95rem;cursor:pointer}
+.nav-links a:hover{background:var(--bg-2)}
+.nav-cta{display:flex;align-items:center;gap:10px}
+@media(min-width:900px){.nav-links{display:flex}}
+
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(1100px 500px at 88% -8%,var(--teal-50),transparent 60%),
+  radial-gradient(900px 500px at 6% 0%,var(--coral-50),transparent 55%)}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:40px;align-items:center;padding:44px 0 60px}
+@media(min-width:940px){.hero-grid{grid-template-columns:1.05fr .95fr;padding:70px 0 84px;gap:56px}}
+.hero h1{margin:16px 0 12px}
+.hero h1 em{font-style:normal;color:var(--teal-600);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:12px;background:var(--teal-100);z-index:-1;border-radius:4px}
+.hero .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 18px}
+.hero .trust{display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:.9rem;font-weight:600}
+.hero-media{position:relative}
+.hero-media .main{border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--sh-4);aspect-ratio:4/4.4;background:var(--bg-2)}
+.hero-media .main img{width:100%;height:100%;object-fit:cover}
+.floaty{position:absolute;background:var(--surface);border-radius:var(--r-md);box-shadow:var(--sh-3);padding:12px 14px;display:flex;align-items:center;gap:11px;animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.floaty .ico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;flex:0 0 auto}
+.floaty b{display:block;font-size:.92rem}.floaty span{font-size:.76rem;color:var(--muted)}
+.floaty.a{top:24px;left:-14px}.floaty.b{bottom:96px;right:-10px;animation-delay:1.4s}.floaty.c{bottom:14px;left:18px;animation-delay:.7s}
+@media(max-width:560px){.floaty.a{left:2px}.floaty.b{right:2px}}
+
+.logos-strip{display:flex;gap:26px;flex-wrap:wrap;align-items:center;justify-content:center;color:var(--faint);font-weight:700;font-size:.82rem;letter-spacing:.02em;opacity:.9}
+
+.svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:680px){.svc-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:980px){.svc-grid{grid-template-columns:repeat(4,1fr)}}
+
+.steps-wrap{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:820px){.steps-wrap{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;box-shadow:var(--sh-1);position:relative}
+.step .n{width:42px;height:42px;border-radius:12px;background:var(--teal-50);color:var(--teal-700);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;margin-bottom:14px}
+.step h3{margin-bottom:6px}
+
+.credit{background:linear-gradient(135deg,#0b8073,#0e9e8a 55%,#12b39b);color:#fff;border-radius:var(--r-xl);padding:40px;position:relative;overflow:hidden}
+.credit::after{content:"";position:absolute;right:-60px;top:-60px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.08)}
+.credit .calc{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:var(--r-lg);padding:22px;backdrop-filter:blur(4px)}
+.calc-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;font-weight:600}
+.calc-row.big{font-size:1.5rem;font-weight:800;border-top:1px dashed rgba(255,255,255,.35);margin-top:6px;padding-top:14px}
+.calc-row .old{text-decoration:line-through;opacity:.65}
+
+.iface{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:860px){.iface{grid-template-columns:1fr 1fr}}
+.iface-card{border-radius:var(--r-xl);overflow:hidden;position:relative;box-shadow:var(--sh-2);border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column}
+.iface-card .top{padding:28px 28px 0}
+.iface-card .kicker{font-weight:800;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase}
+.iface-card h3{font-size:1.5rem;margin:8px 0 8px}
+.iface-card ul{list-style:none;padding:0;margin:14px 0 20px;display:flex;flex-direction:column;gap:9px}
+.iface-card li{display:flex;align-items:center;gap:10px;color:var(--ink-2);font-weight:600;font-size:.95rem}
+.iface-card li .ic{color:var(--teal-600)}
+.iface-card .shot{margin-top:auto;height:210px;position:relative;overflow:hidden}
+.iface-card .shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.iface-card.client{background:linear-gradient(180deg,#fff, #f0faf8)}
+.iface-card.pro{background:linear-gradient(180deg,#fff,#fff4f2)}
+.iface-card.pro li .ic{color:var(--coral-500)}
+
+.trust-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(min-width:820px){.trust-grid{grid-template-columns:repeat(4,1fr)}}
+.tcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:var(--sh-1)}
+.tcard .ic{width:46px;height:46px;border-radius:13px;background:var(--teal-50);color:var(--teal-700);display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:22px}
+
+.tmarquee{display:flex;gap:16px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.tmarquee::-webkit-scrollbar{display:none}
+.tmcard{scroll-snap-align:start;flex:0 0 340px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;box-shadow:var(--sh-1)}
+.tmcard .q{color:var(--teal-600);font-size:26px}
+@media(max-width:520px){.tmcard{flex-basis:280px}}
+
+.qr-wrap{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:760px){.qr-wrap{grid-template-columns:1fr 1fr}}
+.qr-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);padding:26px;box-shadow:var(--sh-2);display:flex;gap:22px;align-items:center}
+.qr-card .box{width:172px;height:172px;flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:10px;display:flex;align-items:center;justify-content:center}
+.qr-card .box img,.qr-card .box canvas{width:100%!important;height:100%!important}
+.qr-card h3{margin-bottom:4px}
+@media(max-width:420px){.qr-card{flex-direction:column;text-align:center}}
+
+.faq{max-width:820px;margin-inline:auto}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:4px 18px;margin-bottom:12px;box-shadow:var(--sh-1)}
+.faq summary{cursor:pointer;font-weight:700;padding:16px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pm{transition:.2s;color:var(--teal-600)}
+.faq details[open] summary .pm{transform:rotate(45deg)}
+.faq p{padding:0 0 18px;color:var(--ink-2)}
+
+footer.ft{background:var(--ink);color:#cdd8e2;padding:56px 0 28px;margin-top:20px}
+footer.ft a{color:#cdd8e2;font-size:.92rem;display:block;padding:5px 0;opacity:.85}
+footer.ft a:hover{opacity:1;color:#fff}
+footer.ft .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+@media(max-width:760px){footer.ft .cols{grid-template-columns:1fr 1fr}}
+footer.ft h4{color:#fff;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+footer.ft .logo{color:#fff}
+footer.ft .logo small{color:#8ea3b6}
+.ft-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:34px;padding-top:20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.84rem;color:#8ea3b6}
+
+.mobmenu{display:none}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="container">
+    <a href="index.html" id="navlogo" aria-label="illiko accueil"></a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#comment">Comment ça marche</a>
+      <a href="#credit">Crédit d'impôt</a>
+      <a href="#interfaces">Les apps</a>
+      <a href="#qr">QR codes</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost btn-sm" href="pro.html">Espace intervenant</a>
+      <a class="btn btn-primary btn-sm" href="client.html">Trouver un service</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="badge badge-live"><span class="dot"></span> Disponible à Bordeaux · en dernière minute</span>
+      <h1>Un besoin, un <em>match</em>, et c'est réglé.</h1>
+      <p class="lead">Ménage, garde d'enfants, jardinage, courses… Trouvez en un instant un intervenant de confiance près de chez vous. Et grâce au <b>crédit d'impôt de 50 % déduit immédiatement</b>, tout coûte deux fois moins cher.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary btn-lg" href="client.html">Je cherche un service <span id="ar1"></span></a>
+        <a class="btn btn-outline btn-lg" href="pro.html">Je propose mes services</a>
+      </div>
+      <div class="trust">
+        <div class="avatar-stack" id="heroAvatars"></div>
+        <span id="heroRating"></span>
+      </div>
+    </div>
+    <div class="hero-media">
+      <div class="main"><img src="https://images.unsplash.com/photo-1606788075819-9574a6edfab3?q=75&auto=format&fit=crop&w=1000&h=1150" alt="Une famille sereine chez elle" fetchpriority="high"></div>
+      <div class="floaty a"><span class="ico" style="background:var(--teal-600)" id="fa"></span><div><b>Camille arrive à 14h</b><span>Ménage · Chartrons</span></div></div>
+      <div class="floaty b"><span class="ico" style="background:var(--coral-500)" id="fb"></span><div><b>−50 %</b><span>Crédit d'impôt appliqué</span></div></div>
+      <div class="floaty c"><span class="ico" style="background:var(--amber-500)" id="fc"></span><div><b>4,9 ★ · Vérifié</b><span>Réponse en 15 min</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STRIP ============ -->
+<div class="container" style="padding-bottom:8px">
+  <div class="logos-strip">
+    <span>★ 8 M+ de foyers utilisent les services à la personne</span><span>·</span>
+    <span>Paiement sécurisé</span><span>·</span>
+    <span>Intervenants vérifiés</span><span>·</span>
+    <span>Crédit d'impôt géré via l'URSSAF</span>
+  </div>
+</div>
+
+<!-- ============ SERVICES ============ -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Nos services</span>
+      <h2>Tout ce qui vous simplifie la vie</h2>
+      <p class="lead mt-8">Des prestations éligibles au crédit d'impôt de 50 %. Le prix affiché est déjà le prix réel, moitié moins cher.</p>
+    </div>
+    <div class="svc-grid" id="svcGrid"></div>
+  </div>
+</section>
+
+<!-- ============ COMMENT CA MARCHE ============ -->
+<section class="section-sm" id="comment" style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="container">
+    <div class="between" style="align-items:flex-end;margin-bottom:28px">
+      <div class="section-head" style="margin-bottom:0">
+        <span class="eyebrow">Comment ça marche</span>
+        <h2 id="hiwTitle">Réservé en 3 étapes</h2>
+      </div>
+      <div class="seg" id="hiwSeg">
+        <button class="active" data-hiw="client">Côté client</button>
+        <button data-hiw="pro">Côté intervenant</button>
+      </div>
+    </div>
+    <div class="steps-wrap" id="hiwSteps"></div>
+  </div>
+</section>
+
+<!-- ============ CREDIT IMPOT ============ -->
+<section class="section" id="credit">
+  <div class="container">
+    <div class="hero-grid" style="padding:0;align-items:center">
+      <div>
+        <span class="eyebrow">L'avantage qui change tout</span>
+        <h2 class="mt-8">Le crédit d'impôt de 50 %, déduit tout de suite</h2>
+        <p class="lead mt-16">Habituellement, il faut avancer l'argent et attendre un an. Avec l'avance immédiate de l'URSSAF intégrée à illiko, les 50 % sont retirés <b>au moment du paiement</b>. Vous ne payez que la moitié, point.</p>
+        <ul style="list-style:none;padding:0;margin:22px 0;display:flex;flex-direction:column;gap:12px">
+          <li class="between" style="justify-content:flex-start;gap:12px"><span id="ci1" style="color:var(--teal-600)"></span> Jusqu'à 6 000 € de crédit par an</li>
+          <li class="between" style="justify-content:flex-start;gap:12px"><span id="ci2" style="color:var(--teal-600)"></span> Zéro paperasse : on gère la déclaration CESU</li>
+          <li class="between" style="justify-content:flex-start;gap:12px"><span id="ci3" style="color:var(--teal-600)"></span> 100 % déclaré, 100 % légal</li>
+        </ul>
+      </div>
+      <div class="credit">
+        <div style="font-weight:700;opacity:.9;margin-bottom:6px">Exemple : ménage hebdomadaire</div>
+        <h3 style="color:#fff;font-size:1.3rem;margin-bottom:18px">3 h avec Camille · 24 €/h</h3>
+        <div class="calc">
+          <div class="calc-row"><span>Prix de la prestation</span><span class="old">72,00 €</span></div>
+          <div class="calc-row"><span>Crédit d'impôt (−50 %)</span><span>− 36,00 €</span></div>
+          <div class="calc-row big"><span>Vous payez</span><span>36,00 €</span></div>
+        </div>
+        <p style="margin-top:16px;opacity:.9;font-size:.9rem">Soit <b>12 €/h réels</b> pour un ménage de qualité, déclaré et assuré.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LES DEUX INTERFACES ============ -->
+<section class="section-sm" id="interfaces" style="background:var(--bg-2)">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Deux applications, un écosystème</span>
+      <h2>Choisissez votre espace</h2>
+      <p class="lead mt-8">Que vous cherchiez un coup de main ou que vous vouliez arrondir vos fins de mois, il y a une app pour vous.</p>
+    </div>
+    <div class="iface">
+      <div class="iface-card client">
+        <div class="top">
+          <span class="kicker" style="color:var(--teal-700)">Espace demandeur</span>
+          <h3>Je cherche un service</h3>
+          <p class="muted">Comme réserver un logement : parcourez les profils, comparez, réservez et payez en ligne.</p>
+          <ul id="ifaceClient"></ul>
+          <a class="btn btn-primary btn-block" href="client.html">Ouvrir l'app client <span id="ar2"></span></a>
+        </div>
+        <div class="shot"><img src="https://images.unsplash.com/photo-1556909115-3f381036bcb3?q=75&auto=format&fit=crop&w=900&h=500" alt=""></div>
+      </div>
+      <div class="iface-card pro">
+        <div class="top">
+          <span class="kicker" style="color:var(--coral-600)">Espace intervenant</span>
+          <h3>Je propose mes services</h3>
+          <p class="muted">Recevez des demandes, gérez votre planning, votre profil et vos avis. Payé sans paperasse.</p>
+          <ul id="ifacePro"></ul>
+          <a class="btn btn-accent btn-block" href="pro.html">Ouvrir l'app intervenant <span id="ar3"></span></a>
+        </div>
+        <div class="shot"><img src="https://images.unsplash.com/photo-1600603406200-5b2a104684ac?q=75&auto=format&fit=crop&w=900&h=500" alt=""></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONFIANCE ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">La confiance avant tout</span>
+      <h2>Quelqu'un chez vous, en toute sérénité</h2>
+    </div>
+    <div class="trust-grid" id="trustGrid"></div>
+  </div>
+</section>
+
+<!-- ============ TEMOIGNAGES ============ -->
+<section class="section-sm" style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Ils nous font confiance</span><h2>Des milliers de coups de main réussis</h2></div>
+    <div class="tmarquee" id="testis"></div>
+  </div>
+</section>
+
+<!-- ============ QR CODES ============ -->
+<section class="section" id="qr">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Accès mobile</span>
+      <h2>Scannez, c'est parti</h2>
+      <p class="lead mt-8">Ouvrez l'application directement sur votre téléphone. Ces QR codes pointent vers cette même adresse — ils fonctionneront dès votre mise en ligne sur Render.</p>
+    </div>
+    <div class="qr-wrap">
+      <div class="qr-card">
+        <div class="box" id="qrClient"></div>
+        <div>
+          <span class="badge badge-teal">Demandeur</span>
+          <h3 class="mt-8">App client</h3>
+          <p class="muted small">Réserver, planifier, payer, suivre ses prestations.</p>
+          <div class="flex gap-8 mt-16 wrap">
+            <a class="btn btn-outline btn-sm" href="client.html">Ouvrir</a>
+            <button class="btn btn-primary btn-sm" data-dl="qrClient" data-name="illiko-client">Télécharger le QR</button>
+          </div>
+        </div>
+      </div>
+      <div class="qr-card">
+        <div class="box" id="qrPro"></div>
+        <div>
+          <span class="badge badge-credit">Intervenant</span>
+          <h3 class="mt-8">App intervenant</h3>
+          <p class="muted small">Prise de commande, planning, profil, avis, revenus.</p>
+          <div class="flex gap-8 mt-16 wrap">
+            <a class="btn btn-outline btn-sm" href="pro.html">Ouvrir</a>
+            <button class="btn btn-accent btn-sm" data-dl="qrPro" data-name="illiko-intervenant">Télécharger le QR</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="center muted small mt-24" id="qrUrl"></p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section-sm" style="background:var(--bg-2)">
+  <div class="container">
+    <div class="section-head center"><span class="eyebrow">Questions fréquentes</span><h2>Bon à savoir</h2></div>
+    <div class="faq" id="faq"></div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="ft">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <span class="logo" id="ftlogo"></span>
+        <p style="margin-top:12px;max-width:280px;color:#9fb1c1;font-size:.92rem">La mise en relation instantanée pour les services à la personne, avec le crédit d'impôt de 50 % intégré. Fait à Bordeaux.</p>
+      </div>
+      <div><h4>Services</h4><a href="client.html">Ménage & repassage</a><a href="client.html">Garde d'enfants</a><a href="client.html">Jardinage</a><a href="client.html">Aide aux aînés</a></div>
+      <div><h4>illiko</h4><a href="#comment">Comment ça marche</a><a href="#credit">Crédit d'impôt</a><a href="pro.html">Devenir intervenant</a><a href="#qr">Applications</a></div>
+      <div><h4>Aide</h4><a href="#faq">FAQ</a><a href="#">Sécurité & confiance</a><a href="#">Nous contacter</a><a href="#">CGU · RGPD</a></div>
+    </div>
+    <div class="ft-bottom">
+      <span>© 2026 illiko — Prototype de démonstration. Non affilié à l'URSSAF.</span>
+      <span>Bordeaux, Nouvelle-Aquitaine 🇫🇷</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/vendor/qrcode.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/landing.js"></script>
+</body>
+</html>

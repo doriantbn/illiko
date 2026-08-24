@@ -1,0 +1,13 @@
+# Dépendances (le dossier tools sert uniquement à générer les QR codes en local)
+node_modules/
+tools/node_modules/
+tools/package-lock.json
+
+# Système
+.DS_Store
+Thumbs.db
+*.log
+
+# Fichiers temporaires
+_verify/
+_contact.html

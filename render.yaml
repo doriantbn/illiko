@@ -1,0 +1,21 @@
+# =============================================================================
+# illiko — Blueprint de déploiement Render (site statique)
+# Déploiement : https://render.com  →  New +  →  Blueprint  →  connectez ce dépôt
+# =============================================================================
+services:
+  - type: web
+    name: illiko
+    runtime: static
+    buildCommand: echo "Site statique — aucune étape de build nécessaire"
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: public, max-age=600
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=86400
+    routes:
+      - type: rewrite
+        source: /accueil
+        destination: /index.html

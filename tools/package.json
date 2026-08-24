@@ -1,0 +1,12 @@
+{
+  "name": "illiko-qr-tools",
+  "private": true,
+  "type": "module",
+  "description": "Générateur de QR codes imprimables pour illiko",
+  "scripts": {
+    "qr": "node generate-qr.mjs"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

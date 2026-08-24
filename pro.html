@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>illiko Pro · Espace intervenant</title>
+<meta name="description" content="Recevez des demandes, gérez votre planning, votre profil et vos avis. Payé sans paperasse, avec la déclaration CESU gérée pour vous.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='14' fill='%23f2554a'/%3E%3Cpath d='M25.6 22.2l-6 8.4h4.2l-1.2 5.2 6.2-8.6h-4.2z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/styles.css">
+<style>
+/* pro-only */
+.pro .tabbar a.active{color:var(--coral-600)}
+.pro .tabbar a.active::before{background:var(--coral-500)}
+.pro .topnav a.active{color:var(--coral-600);background:var(--coral-50)}
+.online-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:var(--r-pill);font-weight:700;font-size:.85rem;cursor:pointer;border:1.5px solid var(--line);background:var(--surface)}
+.online-pill .dot{width:9px;height:9px;border-radius:50%;background:var(--faint)}
+.online-pill.on{border-color:var(--ok);color:var(--ok);background:var(--ok-bg)}
+.online-pill.on .dot{background:var(--ok);box-shadow:0 0 0 0 rgba(31,157,99,.5);animation:pulse 1.8s infinite}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:720px){.stat-grid{grid-template-columns:repeat(4,1fr)}}
+.dash-hero{background:linear-gradient(135deg,#f2554a,#ff7a59);border-radius:var(--r-xl);padding:26px;color:#fff;position:relative;overflow:hidden}
+.dash-hero::after{content:"";position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.12)}
+.bars .bar-row{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.bars .track{flex:1;height:8px;border-radius:8px;background:var(--bg-2);overflow:hidden}
+.bars .fill{height:100%;background:var(--amber-500);border-radius:8px}
+.avail-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.avail-day{border:1.5px solid var(--line);border-radius:var(--r-md);padding:10px 4px;text-align:center;cursor:pointer;font-weight:700;font-size:.8rem;transition:.15s}
+.avail-day.on{background:var(--teal-50);border-color:var(--teal-500);color:var(--teal-700)}
+.svc-edit{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line-2)}
+.gallery-edit{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.gallery-edit img{aspect-ratio:1;object-fit:cover;border-radius:var(--r-sm);width:100%}
+.rev-big{font-size:3rem;font-weight:800;line-height:1;letter-spacing:-.03em}
+</style>
+</head>
+<body>
+<div class="app pro">
+  <header class="appbar">
+    <div class="container">
+      <a href="index.html" id="brand" aria-label="Accueil illiko"></a>
+      <nav class="topnav" id="topnav"></nav>
+      <div class="flex gap-12" style="align-items:center">
+        <button class="online-pill on" id="onlineToggle"><span class="dot"></span><span id="onlineTxt">En ligne</span></button>
+        <button class="btn-icon btn-ghost" id="btnBell" title="Notifications"></button>
+        <button class="btn-icon btn-ghost" id="btnProfile" style="padding:0"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main" id="app"></main>
+
+  <nav class="tabbar" id="tabbar"></nav>
+</div>
+
+<script src="assets/js/vendor/qrcode.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/pro.js"></script>
+</body>
+</html>

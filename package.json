@@ -1,0 +1,14 @@
+{
+  "name": "illiko",
+  "version": "1.0.0",
+  "private": true,
+  "description": "illiko — plateforme de services à la personne (Bordeaux). Front-end de démonstration : espace client (demandeur) + espace intervenant, crédit d'impôt 50% intégré.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "qr": "cd tools && npm install && node generate-qr.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
