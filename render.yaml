@@ -9,13 +9,8 @@ services:
     buildCommand: echo "Site statique — aucune étape de build nécessaire"
     staticPublishPath: .
     headers:
+      # no-cache = le navigateur revalide à chaque fois (via ETag) → jamais de version
+      # obsolète. Idéal pour un site en cours d'itération. Rapide grâce au 304.
       - path: /*
         name: Cache-Control
-        value: public, max-age=600
-      - path: /assets/*
-        name: Cache-Control
-        value: public, max-age=86400
-    routes:
-      - type: rewrite
-        source: /accueil
-        destination: /index.html
+        value: no-cache
